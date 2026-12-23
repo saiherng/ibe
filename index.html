@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intel-Bridge Education redesign</title>
+<meta name="claude:search" content="A redesign concept for a study abroad advisor's website, on one scrolling page. Visitors browse nine study destinations, search partner universities, open each service, read student stories and fill in a sample counseling form. Brand red, black and white, with an illustrated suspension bridge standing on an open book. Also: education consultancy landing page, agency homepage revamp.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap">
+<style>
+:root{color-scheme:light;--red:#cf1f2b;--deep:#a3121d;--ink:#1a1112;--soft:#5d4f50;--blush:#fce9e5;--gold:#f3b53a;--line:#e6d9d7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid transparent;background:var(--ink);color:#fff;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+.note p{margin:auto}
+header{position:sticky;top:0;z-index:9;background:var(--red);color:#fff;padding:12px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font:400 20px/1.05 Gloock,Georgia,serif;text-decoration:none;margin-right:auto}
+.logo svg{width:44px;flex:none}
+nav{display:flex;gap:4px}
+nav a{padding:10px 12px;text-decoration:none;font-weight:500;border-radius:8px}
+nav a:hover{background:var(--deep)}
+header .btn{background:#fff;color:var(--ink);min-height:44px;padding:0 20px;font-size:16px;white-space:nowrap}
+header .btn:hover{background:var(--ink);color:#fff}
+#menu{display:none;width:44px;height:44px;border:0;border-radius:8px;background:var(--deep);padding:11px;cursor:pointer}
+@media(max-width:900px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;padding:8px max(5vw,16px) 16px}nav.on{display:flex}nav a{padding:12px 0;font-size:19px}header .in{gap:12px}}
+@media(max-width:480px){.logo{font-size:17px}.logo svg{width:36px}header .btn{padding:0 14px;font-size:15px}}
+</style>
+<div class="note"><p>Redesign concept. Not the live ibe-edu.com site.</p></div>
+<header><div class="in">
+<a class="logo" href="#top"><svg viewBox="0 0 48 40" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M3 12v22q12-3 21 3 9-6 21-3V12M3 26h42M15 30V6M33 30V6M3 20Q12 18 15 7q9 24 18 0 3 11 12 13"/></svg><span>Intel-Bridge<br>Education</span></a>
+<nav id="nav"><a href="#destinations">Destinations</a><a href="#services">Services</a><a href="#students">Students</a><a href="#about">About us</a><a href="#events">Events</a><a href="#offices">Contact</a></nav>
+<a class="btn" href="#book">Free counseling</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 22 22" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 5h18M2 11h18M2 17h18"/></svg></button>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative}
+.hero .copy{padding:clamp(28px,3vw,44px) max(5vw,16px) 0;text-align:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,5.4vw,72px);max-width:19ch;margin:0 auto 18px}
+.hero p{margin:0 auto 26px;font-size:clamp(17px,1.5vw,20px);max-width:50ch}
+.hero .acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .ghost{background:none;border-color:#fff}
+.hero .ghost:hover{border-color:#fff}
+.hero>svg{display:block;width:100%;height:clamp(330px,44vw,600px);margin-top:-24px}
+.walk{animation:walk 26s linear infinite alternate}
+@keyframes walk{to{transform:translateX(150px)}}
+</style>
+<section class="hero" id="top">
+<div class="copy"><h1>Your bridge to a world of opportunities</h1>
+<p>We help students from Myanmar choose a university, win a place, get the visa and settle in. One team, from first chat to arrival.</p>
+<div class="acts"><a class="btn" href="#book">Book free counseling</a><a class="btn ghost" href="#destinations">See destinations</a></div></div>
+<svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A suspension bridge standing on the pages of an open book, linking a golden pagoda on the left to a city skyline on the right">
+<defs>
+<linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd27a"/><stop offset="1" stop-color="#f7804f"/></linearGradient>
+<linearGradient id="au" x1="0" x2="1"><stop stop-color="#ffd873"/><stop offset=".55" stop-color="#f3b53a"/><stop offset=".56" stop-color="#cf8a1c"/></linearGradient>
+<linearGradient id="pl" x1="0" x2="1"><stop stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#e9cfca"/></linearGradient>
+<linearGradient id="pr" x1="1" x2="0"><stop stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#dcbdb8"/></linearGradient>
+<pattern id="h" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M11 0v10" stroke="#fff" stroke-width="2.4"/></pattern>
+</defs>
+<circle cx="720" cy="300" r="190" fill="url(#sun)"/>
+<g fill="#e0453f"><path d="M0 400q120-90 260-50t260-10 240 20 260-30 240 30 180-20v200H0z"/></g>
+<g fill="#b51722"><path d="M0 440q180-60 360-20t360 0 360-10 360 0v160H0z"/></g>
+<g fill="#fbd9d2"><path d="M250 178q14-22 34-20 12-24 38-14 22-10 32 12 24 0 26 22zM1020 150q12-20 32-18 14-22 36-10 26-8 32 14 18 0 20 14z"/></g>
+<path d="M1010 96l64-22-20 36-12-8-10 12-2-16z" fill="#fff"/><path d="M1010 96q-130 10-220 84" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round"/>
+<!-- pagoda -->
+<g fill="url(#au)"><path d="M247 168h6l5 44h-16zM238 212h24l6 34h-36zM232 246h36q4 60 44 92H188q40-32 44-92zM172 338h156l14 26H158zM146 364h208l16 30H130zM112 394h276l14 60H98z"/><path d="M112 394l12-42 12 42zM364 394l12-42 12 42z"/></g>
+<circle cx="250" cy="162" r="6" fill="#fff"/>
+<!-- skyline -->
+<g fill="#6f0b14"><path d="M1100 250h44v210h-44zM1100 250l22-54 22 54zM1156 330h56v130h-56zM1300 290h62v170h-62zM1372 350h70v110h-70z"/><path d="M1246 170h8l6 110h30l-14 24h-14l8 156h-40l8-156h-14l-14-24h30z"/></g>
+<g fill="#4c060d"><path d="M1130 250h14v210h-14zM1194 330h18v130h-18zM1340 290h22v170h-22z"/></g>
+<circle cx="1117" cy="280" r="12" fill="#ffe3b0"/><path d="M1117 272v8h6" stroke="#6f0b14" stroke-width="2.5" fill="none"/>
+<g fill="#ffcf7a"><path d="M1164 344h8v10h-8zM1180 344h8v10h-8zM1164 368h8v10h-8zM1180 392h8v10h-8zM1310 306h8v10h-8zM1324 306h8v10h-8zM1324 332h8v10h-8zM1310 358h8v10h-8zM1384 366h8v10h-8zM1402 366h8v10h-8z"/></g>
+<!-- bridge -->
+<path d="M500 116Q720 610 940 116V412H500z" fill="url(#h)"/><path d="M500 116Q380 390 0 404V412H500zM940 116Q1060 390 1440 404V412H940z" fill="url(#h)"/>
+<path d="M0 404Q380 390 500 116 720 610 940 116 1060 390 1440 404" fill="none" stroke="#fff" stroke-width="8"/>
+<g id="tw"><path d="M476 104h14v430h-14zM512 104h14v430h-14zM484 150h34v12h-34zM484 230h34v12h-34zM484 320h34v12h-34z" fill="#1a1112"/><path d="M470 96h62v14h-62z" fill="#1a1112"/></g><use href="#tw" x="438"/>
+<path d="M0 408h1440v20H0z" fill="#1a1112"/><path d="M0 428h1440v6H0z" fill="#4c060d"/>
+<g class="walk"><g fill="#1a1112"><circle cx="640" cy="366" r="8"/><path d="M632 376h16l3 20h-4l-2 13h-5l-2-11-3 11h-5l2-14z"/><circle cx="672" cy="368" r="7.5"/><path d="M664 377h15l6 18h-6v13h-5v-12l-3 12h-5l1-13h-6z"/></g><path d="M614 388h14v18h-14z" fill="#f3b53a"/><path d="M618 388v-9h6v9" fill="none" stroke="#1a1112" stroke-width="2"/><path d="M628 360l12-6 12 6-12 6z" fill="#1a1112"/></g>
+<!-- book -->
+<path d="M720 556Q520 440 0 474V600H720z" fill="#e9b5ae"/><path d="M720 556Q920 440 1440 474V600H720z" fill="#d99f98"/>
+<path d="M720 570Q520 462 0 492V600H720z" fill="url(#pl)"/><path d="M720 570Q920 462 1440 492V600H720z" fill="url(#pr)"/>
+<g fill="none" stroke="#e7c6c1" stroke-width="3" stroke-linecap="round"><path d="M80 520q300-14 500 34M80 546q260-10 420 24M940 554q180-44 420-34M1010 574q160-32 350-28"/></g>
+</svg>
+</section>
+
+<style>
+.stats{padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.stats dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.stats dt{color:var(--soft);line-height:1.35}
+.stats div div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:8px}
+.stats dd{margin:0;font:400 clamp(40px,6vw,76px)/1 Gloock,Georgia,serif;color:var(--red)}
+@media(max-width:700px){.stats dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="stats" aria-label="IBE in numbers"><div class="in"><dl>
+<div><dt>hours of consultation given</dt><dd>50,000</dd></div>
+<div><dt>universities that have made our students offers</dt><dd>1,500</dd></div>
+<div><dt>countries where our students are now</dt><dd>11</dd></div>
+<div><dt>years of experience, since 2018</dt><dd>8</dd></div>
+</dl></div></section>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+label.s{display:block;font-weight:600}
+input,select{width:100%;min-height:50px;margin-top:6px;padding:0 14px;font:400 17px Figtree,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid #8b7a7b;border-radius:10px}
+.exp{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--blush)}
+#tabs{background:var(--ink);display:flex;flex-direction:column;padding:12px}
+#tabs button{flex:none;min-height:56px;text-align:left;padding:0 18px;border:0;border-radius:10px;background:none;color:#fff;font:400 23px Gloock,Georgia,serif;cursor:pointer}
+#tabs button:hover{background:#3a2a2c}
+#tabs button[aria-selected=true]{background:var(--red)}
+#panel{padding:clamp(24px,4vw,48px);min-height:560px}
+#panel h3{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+#panel h4{font:700 18px/1.3 Figtree,system-ui,sans-serif;margin:28px 0 6px}
+#panel h4+p{margin-bottom:10px}
+#panel ul{columns:2;column-gap:32px}
+#panel li{break-inside:avoid;padding:7px 0;border-bottom:1px solid #eccdc7;line-height:1.35}
+#panel .btn{margin-top:28px}
+#panel small{font-size:15px;color:var(--soft)}
+@media(max-width:800px){.top,.exp{grid-template-columns:minmax(0,1fr)}#tabs{flex-direction:row;overflow-x:auto;gap:4px}#tabs button{flex:none;font-size:20px;padding:0 16px}#panel{min-height:0}}
+@media(max-width:480px){#panel ul{columns:1}}
+</style>
+<section class="band" id="destinations"><div class="in">
+<div class="top"><div><h2>Nine countries, and the schools we work with in each</h2></div>
+<label class="s" for="find">Search for a university or college<input id="find" type="search" placeholder="Try Toronto, Cambridge or Medical" autocomplete="off"></label></div>
+<div class="exp"><div id="tabs" role="tablist" aria-label="Study destinations"></div><div id="panel" role="tabpanel" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+#services{background:var(--ink);color:#fff}
+#services .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 72px}
+#services .l p{margin:20px 0 28px;color:#e9dcdb}
+#services .l .btn{background:var(--red)}#services .l .btn:hover{background:#fff}
+@media(min-width:900px){#services .l{position:sticky;top:110px;align-self:start}}
+@media(max-width:899px){#services .in{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid #574647}
+details:first-of-type{border-top:1px solid #574647}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:400 clamp(22px,2.4vw,30px)/1.15 Gloock,Georgia,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;border:solid #ff8d8a;border-width:0 3px 3px 0;transform:rotate(45deg);margin:0 6px 6px 0;transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg);margin:6px 6px 0 0}
+details>div{padding:0 0 26px;color:#e9dcdb}
+details li{padding:5px 0 5px 24px;position:relative}
+details ul{margin-top:12px}
+details li::before{content:"";position:absolute;left:2px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--red)}
+</style>
+<section class="band" id="services"><div class="in">
+<div class="l"><h2>Every step across, handled by one team</h2><p>Picking a course and a country can feel like too much at once. Your counselor takes it in order, and stays with you to the end.</p><a class="btn" href="#book">Talk to a counselor</a></div>
+<div>
+<details open><summary>Country and major</summary><div><p>We start with you: your interests, strengths, career plans and the kind of place you want to live. Then we compare courses, study environments, job prospects, culture and student support.</p></div></details>
+<details><summary>University application</summary><div><p>Requirements change from country to country. We guide you through each one, whether you are applying to several universities or aiming for medical school.</p><ul><li>Choosing the right references</li><li>Organizing academic transcripts</li><li>Completing forms accurately and on time</li></ul></div></details>
+<details><summary>Scholarship essay</summary><div><p>Help with personal statements, statements of purpose and college essays that show who you are.</p><ul><li>Advice on structure</li><li>Feedback on your drafts</li><li>Support shaping a statement people remember</li></ul></div></details>
+<details><summary>Visa guidance</summary><div><p>We walk you through the student visa process and what the immigration authorities ask for.</p><ul><li>Gathering your documents</li><li>Filling out the application</li><li>Explaining specific rules and requirements</li><li>Preparing for the visa interview</li></ul></div></details>
+<details><summary>Student accommodation</summary><div><p>Find a home that is comfortable, convenient and within budget.</p><ul><li>On-campus, off-campus and shared options compared</li><li>Rental steps, leases and budgeting explained</li><li>Advice on neighborhoods, amenities and safety</li></ul></div></details>
+<details><summary>Airport pick-up and car service</summary><div><p>Landing somewhere new with heavy bags is hard enough. We arrange a reliable ride from the airport to your accommodation.</p></div></details>
+<details><summary>Pre-departure</summary><div><p>Coming soon. Until then, ask your counselor what to prepare before you fly.</p></div></details>
+</div></div></section>
+
+<style>
+#students{background:var(--blush)}
+#students blockquote{margin:0;font:400 clamp(32px,5.4vw,68px)/1.08 Gloock,Georgia,serif;max-width:17ch;text-wrap:balance}
+#students .by{margin:18px 0 48px;font-size:18px}
+.tix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.tix li{background:#fff;border-radius:16px;display:flex;flex-direction:column}
+.tix div{padding:22px}
+.tix h3{font-size:26px;margin-bottom:6px}
+.tix .to{margin-top:auto;border-top:2px dashed var(--line);display:flex;align-items:center;gap:12px;font-weight:600;line-height:1.25;min-height:84px}
+.tix svg{width:42px;flex:none}
+</style>
+<section class="band" id="students"><div class="in">
+<h2 style="font-size:clamp(20px,2vw,24px);color:var(--red);margin-bottom:20px">From our students</h2>
+<blockquote>“I would highly recommend IBE without a doubt.”</blockquote>
+<p class="by"><strong>Ye Wint</strong>, Computer Programming, Seneca College</p>
+<ul class="tix" id="tix"></ul>
+</div></section>
+
+<style>
+#about .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px;overflow:hidden;margin:40px 0 56px}
+#about .two div{padding:clamp(24px,4vw,52px);background:var(--red);color:#fff}
+#about .two div+div{background:var(--gold);color:var(--ink)}
+#about .two h3{font-size:clamp(26px,3vw,38px);margin-bottom:14px}
+#about .lead{margin-top:18px;font-size:19px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.vals li{padding:18px 0;border-top:1px solid var(--line)}
+.vals strong{display:block;font:400 23px/1.2 Gloock,Georgia,serif;margin-bottom:4px}
+#about h3.v{font-size:32px;margin-bottom:20px}
+@media(max-width:700px){#about .two,.vals{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in">
+<h2>Counselors from international schools</h2>
+<p class="lead">Intel-Bridge Education has advised students in Myanmar since 2018. Our counselors are graduates of international schools, and they work with students heading to universities around the world.</p>
+<div class="two"><div><h3>Our mission</h3><p>A complete one-stop service, from choosing a university to the visa and a place to live, so that studying abroad is simpler and students do well once they arrive.</p></div>
+<div><h3>Our vision</h3><p>To be the education advisory company that students trust most, opening the way to global opportunities through quality international education.</p></div></div>
+<h3 class="v">What we hold ourselves to</h3><ul class="vals" id="vals"></ul>
+</div></section>
+
+<style>
+#events{background:var(--ink);color:#fff;padding-block:clamp(40px,5vw,72px)}
+#events .in{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+#events .in>div{flex:1 1 420px}
+#events p{margin-top:12px;color:#e9dcdb}
+#events .btn{background:#fff;color:var(--ink)}#events .btn:hover{background:var(--red);color:#fff}
+</style>
+<section class="band" id="events"><div class="in"><div><h2>Study in your dream destination</h2><p>Get expert guidance from our team on where to study and how to get there.</p></div>
+<a class="btn" href="https://ibe-edu.com/events/">See event details</a></div></section>
+
+<style>
+#book{background:var(--red);color:#fff}
+#book .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px 64px}
+#book .l p{margin:18px 0}
+#book .l a{font-weight:600;font-size:20px}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(20px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-content:start}
+form label{font-weight:600;line-height:1.35;display:flex;flex-direction:column;justify-content:space-between}
+form .w{grid-column:1/-1}
+form .btn{background:var(--red);width:100%}form .btn:hover{background:var(--ink);color:#fff}
+form small{display:block;font-size:15px;color:var(--soft);margin-top:12px}
+#ok{background:var(--blush);border-radius:12px;padding:16px 18px;max-width:none}
+#ok:empty{display:none}
+@media(max-width:899px){#book .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="book"><div class="in">
+<div class="l"><h2>Your first counseling session is free</h2><p>Tell us where you are now and where you would like to go. Choose a time that suits you.</p><p>Would you rather call?<br><a href="tel:+959786365752">+959 786 365752</a><br><a href="tel:+959786029908">+959 786 029908</a></p></div>
+<form id="form">
+<label for="name">Full name<input id="name" required autocomplete="name"></label>
+<label for="phone">Phone number<input id="phone" type="tel" required autocomplete="tel"></label>
+<label for="email">Email address<input id="email" type="email" required autocomplete="email"></label>
+<label for="city">Where do you live?<input id="city" required></label>
+<label for="edu">Education background<select id="edu" required></select></label>
+<label for="eng">English test<select id="eng" required></select></label>
+<label for="subj">Subject<select id="subj" required></select></label>
+<label for="dest">Destination<select id="dest" required></select></label>
+<label for="day">Date<input id="day" type="date" required></label>
+<label for="time">Time<input id="time" type="time" required></label>
+<div class="w"><button class="btn" type="submit">Request my session</button><small>Preview only: this form does not send anything yet.</small></div>
+<p id="ok" class="w" role="status"></p>
+</form></div></section>
+
+<style>
+footer{background:var(--ink);color:#fff}
+.off{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px}
+.off h3{font-size:30px;margin-bottom:12px}
+.off p{color:#e9dcdb;margin-bottom:10px}
+.off a{display:inline-block;padding:4px 0}
+.end{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;border-top:1px solid #574647;margin-top:48px;padding-top:24px;font-size:16px}
+.end div{display:flex;flex-wrap:wrap;gap:4px 22px}.end a{padding:8px 0}
+@media(max-width:760px){.off{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" id="offices"><div class="in">
+<h2 style="margin-bottom:40px">Visit us in three cities</h2>
+<div class="off">
+<div><h3>Yangon</h3><p>1507, 9th Floor, Office Tower 1, Times City, Yangon, Myanmar</p><a href="tel:+959786365752">09 786 365752</a></div>
+<div><h3>Bangkok</h3><p>7th Floor, Wannasorn Building, No. 35, Phayathai Road, Ratchathewi, Bangkok 10400</p><a href="tel:+66661151303">066 115 1303</a><br><a href="tel:+66637200075">063 720 0075</a><br>Viber +959 786 365752</div>
+<div><h3>Singapore</h3><p>The Jovell, 27 Flora Drive #07-53, Singapore 506764</p><a href="tel:+6590670049">+65 9067 0049</a></div>
+</div>
+<div class="end"><div><a href="mailto:info@ibe-edu.com">info@ibe-edu.com</a><a href="https://www.facebook.com/IntelBridgeEducation">Facebook</a><a href="https://t.me/intelbridgeeducation">Telegram</a><a href="https://www.linkedin.com/company/intel-bridge-education/">LinkedIn</a></div><span style="padding:8px 0">© 2026 Intel-Bridge Education</span></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),s=t=>t.split('|');
+const D=[
+['UK','Start at sixth form, go straight to a degree, or top up a diploma you already have.','uk',[
+ ['Bachelor’s and master’s degrees','',s('University of Birmingham|University of Bristol|Cardiff University|Durham University|University of Edinburgh|University of Exeter|University of Glasgow|King’s College London|University of Leeds|University of Liverpool|London School of Economics|University of Manchester|Newcastle University|University of Nottingham|Queen Mary, University of London|Queen’s University Belfast|University of Sheffield|University College London|University of Warwick|University of Sunderland|City University of London|University of East Anglia')],
+ ['Sixth-form colleges','For students aged 16 to 18 preparing for advanced-level qualifications.',s('CATS Cambridge|Worthgate School, Canterbury|Guildhouse School, London|Cambridge School of Visual & Performing Arts|St. Michael’s School|Bournemouth Collegiate School|Bosworth Independent College|INTO Newton|Abbey College Cambridge|Abbey College Manchester|Abbey DLD|d’Overbroeck’s|Oxford International College|Oxford Sixth Form College|Cardiff Sixth Form College')],
+ ['Top-up degrees','Turn a diploma or foundation degree into a full bachelor’s.',s('UWE Bristol|Middlesex University|Coventry University|Northumbria University|London Metropolitan University|University of Huddersfield|Edinburgh Napier University|University of Sunderland|Teesside University|University of Chester|Oxford Brookes University')]]],
+['USA','Enter a university directly, or begin at a community college and transfer.','us',[
+ ['Universities','',s('Adelphi University|American University|Auburn University|Cleveland State University|Colorado State University|Drew University|Fairfield University|Florida International University|George Mason University|Gonzaga University|Hofstra University|Illinois State University|Johns Hopkins University|Lakeland University|Louisiana State University|Oklahoma City University|Oregon State University|Queens College (CUNY)|Saint Louis University|Suffolk University|University at Buffalo|University of Alabama at Birmingham|University of Arizona|University of Central Florida|University of Dayton|University of Illinois at Chicago|University of Kansas|University of Massachusetts Amherst|University of Massachusetts Boston|University of South Carolina|University of the Pacific|University of Utah|Utah Tech University|Virginia Wesleyan University')],
+ ['Community colleges','Lower tuition, flexible schedules and a route into a four-year degree or work.',s('Berkeley College|College of San Mateo|De Anza College|El Camino College|Green River College|Mohawk Valley Community College|Ohlone College|Orange Coast College|San Jose City College|Santa Monica College|Seattle Central College|Skyline College')]]],
+['Australia','Popular choices among our students, from Sydney to Perth.','australia',[
+ ['Popular universities','',s('Australian National University|Curtin University|James Cook University|Macquarie University|Monash University|RMIT University|University of Adelaide|University of Canberra|University of Melbourne|University of Newcastle|University of Queensland|University of Sydney|UNSW Sydney|University of Technology Sydney|University of Western Australia|University of Wollongong|Western Sydney University')]]],
+['Canada','Degree programs, and co-op programs that build in paid work.','canada',[
+ ['Universities and colleges','',s('British Columbia Institute of Technology|Carleton University|Centennial College|Douglas College|Durham College|Georgian College|Langara College|Seneca College|Simon Fraser University|Toronto Metropolitan University|University of Manitoba|University of Ottawa|University of Waterloo|Wilfrid Laurier University')],
+ ['Co-op programs','Classroom learning combined with periods of paid work in your field.',s('Centennial College|George Brown College|Humber College|Mohawk College|Seneca College')]]],
+['New Zealand','We advise on New Zealand too. Ask a counselor which universities fit your plans.','',[]],
+['Switzerland','The place to learn hospitality and culinary arts.','switzerland',[
+ ['Schools','',s('Swiss Hotel Management School (SHMS)|César Ritz Colleges Switzerland|Culinary Arts Academy Switzerland')]]],
+['Thailand','International study close to home, with our Bangkok office nearby.','thailand',[
+ ['Universities include','',s('Rangsit University|Stamford International University|Asian Institute of Hospitality Management (AIHM)')]]],
+['Singapore','A short flight away, with our Singapore office on hand.','singapore',[
+ ['Schools include','',s('SIM Global Education|PSB Academy|Management Development Institute of Singapore (MDIS)')]]],
+['Malaysia','Close to home, with options that include medical study.','malaysia',[
+ ['Universities include','',s('Lincoln University College|International Medical University (IMU)|INTI International University')]]]];
+let cur=0;
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const show=()=>{
+ const q=$('find').value.trim().toLowerCase();
+ $('tabs').innerHTML=D.map((d,i)=>`<button role="tab" id="t${i}" aria-controls="panel" tabindex="${i==cur?0:-1}" aria-selected="${!q&&i==cur}">${d[0]}</button>`).join('');
+ if(q){
+  const hit=D.map(d=>[d[0],[...new Set(d[3].flatMap(g=>g[2]))].filter(n=>(n+' '+d[0]).toLowerCase().includes(q))]).filter(h=>h[1].length),n=hit.reduce((a,h)=>a+h[1].length,0);
+  $('panel').innerHTML=n?`<h3>${n} ${n==1?'match':'matches'}</h3>`+hit.map(h=>`<h4>${h[0]}</h4>`+ul(h[1])).join(''):'<h3>No match on this list</h3><p>These are only some of the schools we work with. Ask a counselor about the one you have in mind.</p><a class="btn" href="#book">Ask a counselor</a>';
+  return;
+ }
+ const d=D[cur];
+ $('panel').innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p>`+d[3].map(g=>`<h4>${g[0]}</h4>${g[1]?`<p><small>${g[1]}</small></p>`:''}${ul(g[2])}`).join('')+`<a class="btn" href="#book" data-d="${d[0]}">Ask about ${d[0]=='UK'||d[0]=='USA'?'the ':''}${d[0]}</a>`;
+};
+const pick=i=>{cur=(i+D.length)%D.length;$('find').value='';show();$('t'+cur).focus({preventScroll:true})};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.id.slice(1))});
+$('tabs').addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();pick(cur+k)}});
+$('find').addEventListener('input',show);
+$('panel').addEventListener('click',e=>{const d=e.target.dataset.d;if(d)$('dest').value=d});
+show();
+
+$('tix').innerHTML=[['Ye Wint','Computer Programming','Seneca College, Canada'],['May Thet Nwe','Business Studies with Accounting and Finance','Seneca College, Canada'],['Chaw Kay Khine','MSc International Business Management','Kingston University London, UK'],['Myat Bhone Ko','A-Levels','CATS College Canterbury, UK']].map(t=>`<li><div><h3>${t[0]}</h3>${t[1]}</div><div class="to"><svg viewBox="0 0 48 30" fill="none" stroke="#cf1f2b" stroke-width="2.6" aria-hidden="true"><path d="M0 22h48M13 28V4M35 28V4M0 18Q10 16 13 5q11 24 22 0 3 11 13 13"/></svg>${t[2]}</div></li>`).join('');
+
+$('vals').innerHTML=[['Integrity','Honest, accurate information for students and parents.'],['Excellence','The best guidance we can give, for every student.'],['Students first','Your needs and hopes decide which university fits.'],['Trust','Open, reliable and accountable to families and partners.'],['Diversity','Students from every background are welcome here.'],['Always improving','We keep up with education trends and changing needs.'],['Teamwork','We share what we know to get better results.'],['Innovation','New ideas are encouraged, then put to work.'],['Professional growth','Our staff keep learning so that their advice stays sharp.'],['Leadership','We train people who can guide others well.']].map(v=>`<li><strong>${v[0]}</strong>${v[1]}</li>`).join('');
+
+const opt=(i,a)=>$(i).innerHTML='<option value="">Select</option>'+a.map(x=>`<option>${x}</option>`).join('');
+opt('edu',s('IGCSE|GED|OSSD|A-Levels|IB|American High School|Other'));
+opt('eng',s('IELTS|TOEFL|Duolingo|Pearson|Other'));
+opt('subj',s('Medicine|Computer Science|Business Management|Marketing|Accounting & Finance|Engineering'));
+opt('dest',D.map(d=>d[0]));
+const n=new Date();$('day').min=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+$('form').addEventListener('submit',e=>{e.preventDefault();$('form').reset();$('ok').textContent='The form works, but this is a preview, so nothing was sent. To book a real session, call +959 786 365752 or email info@ibe-edu.com.'});
+$('menu').addEventListener('click',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on')));
+$('nav').addEventListener('click',()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded','false')});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
