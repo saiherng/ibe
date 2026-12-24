@@ -44,6 +44,19 @@ header .btn:hover{background:var(--ink);color:#fff}
 @media(max-width:1080px){#menu{display:block}nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;padding:8px max(5vw,16px) 16px}nav.on{display:flex}nav a{padding:12px 0;font-size:19px}header .in{gap:12px}}
 @media(max-width:480px){.logo{font-size:17px}.logo svg{width:36px}header .btn{padding:0 14px;font-size:15px}}
 </style>
+<style>
+/* Scroll effects: the script near the end of the page drives these. */
+header{transition:box-shadow .3s}
+header.up{box-shadow:0 10px 30px -12px rgb(26 17 18/.55)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:0 50%}
+nav a{transition:background .2s}
+nav a[aria-current]{background:var(--deep)}
+.w1{display:inline-block}
+.pre,.prew .w1{opacity:.12}
+.pre{transform:translateY(48px)}
+.prew .w1{transform:translateY(.45em)}
+@media(hover:hover){.tix li{transition:transform .25s,box-shadow .25s}.tix li:hover{transform:translateY(-6px);box-shadow:0 18px 32px -18px rgb(163 18 29/.5)}}
+</style>
 <div class="note"><p><span>Welcome to IBE Education</span> <i>|</i> <span>Call us at <a href="tel:+959786365752">+959 786 365752</a>, <a href="tel:+959786029908">+959 786 029908</a></span></p></div>
 <header><div class="in">
 <a class="logo" href="#top"><svg viewBox="0 0 48 40" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M3 12v22q12-3 21 3 9-6 21-3V12M3 26h42M15 30V6M33 30V6M3 20Q12 18 15 7q9 24 18 0 3 11 12 13"/></svg><span>Intel-Bridge<br>Education</span></a>
@@ -77,11 +90,11 @@ header .btn:hover{background:var(--ink);color:#fff}
 <linearGradient id="pr" x1="1" x2="0"><stop stop-color="#fff"/><stop offset=".82" stop-color="#fff"/><stop offset="1" stop-color="#dcbdb8"/></linearGradient>
 <pattern id="h" width="22" height="10" patternUnits="userSpaceOnUse"><path d="M11 0v10" stroke="#fff" stroke-width="2.4"/></pattern>
 </defs>
-<circle cx="720" cy="300" r="190" fill="url(#sun)"/>
-<g fill="#e0453f"><path d="M0 400q120-90 260-50t260-10 240 20 260-30 240 30 180-20v200H0z"/><path d="M2 400C-80 460-300 470-600 430S-1200 440-1600 440V600H2zM1438 340C1560 326 1700 400 1900 390S2600 400 3040 400V600H1438z"/></g>
-<g fill="#b51722"><path d="M0 440q180-60 360-20t360 0 360-10 360 0v160H0z"/><path d="M2 440C-150 490-400 440-700 460S-1300 450-1600 450V600H2zM1438 410C1600 410 1750 450 2000 440S2700 450 3040 450V600H1438z"/></g>
-<g fill="#fbd9d2"><path d="M250 178q14-22 34-20 12-24 38-14 22-10 32 12 24 0 26 22zM1020 150q12-20 32-18 14-22 36-10 26-8 32 14 18 0 20 14z"/></g>
-<path d="M1010 96l64-22-20 36-12-8-10 12-2-16z" fill="#fff"/><path d="M1010 96q-130 10-220 84" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round"/>
+<circle id="lsun" cx="720" cy="300" r="190" fill="url(#sun)"/>
+<g id="lfar" fill="#e0453f"><path d="M0 400q120-90 260-50t260-10 240 20 260-30 240 30 180-20v200H0z"/><path d="M2 400C-80 460-300 470-600 430S-1200 440-1600 440V600H2zM1438 340C1560 326 1700 400 1900 390S2600 400 3040 400V600H1438z"/></g>
+<g id="lnear" fill="#b51722"><path d="M0 440q180-60 360-20t360 0 360-10 360 0v160H0z"/><path d="M2 440C-150 490-400 440-700 460S-1300 450-1600 450V600H2zM1438 410C1600 410 1750 450 2000 440S2700 450 3040 450V600H1438z"/></g>
+<g id="lcloud" fill="#fbd9d2"><path d="M250 178q14-22 34-20 12-24 38-14 22-10 32 12 24 0 26 22zM1020 150q12-20 32-18 14-22 36-10 26-8 32 14 18 0 20 14z"/></g>
+<g id="lplane"><path d="M1010 96l64-22-20 36-12-8-10 12-2-16z" fill="#fff"/><path d="M1010 96q-130 10-220 84" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round"/></g>
 <!-- pagoda -->
 <g fill="url(#au)"><path d="M247 168h6l5 44h-16zM238 212h24l6 34h-36zM232 246h36q4 60 44 92H188q40-32 44-92zM172 338h156l14 26H158zM146 364h208l16 30H130zM112 394h276l14 60H98z"/><path d="M112 394l12-42 12 42zM364 394l12-42 12 42z"/></g>
 <circle cx="250" cy="162" r="6" fill="#fff"/>
@@ -394,6 +407,55 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
  const count=e=>{const end=+e.dataset.n,t0=performance.now(),step=t=>{const p=Math.min(1,Math.max(0,t-t0)/1800);e.textContent=Math.round(end*(1-(1-p)**3)).toLocaleString('en-US');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
  const seen=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){seen.unobserve(x.target);count(x.target)}}),{threshold:.4});
  document.querySelectorAll('.stats dd').forEach(e=>{e.dataset.n=e.textContent.replace(/,/g,'');e.textContent='0';seen.observe(e)});
+}
+// Scroll effects. One loop follows the scroll position; with reduced motion only the progress line and menu highlight run.
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,q=x=>document.querySelector(x),qa=x=>[...document.querySelectorAll(x)];
+const head=q('header'),copy=q('.hero .copy'),hero=q('.hero'),quote=q('#students blockquote'),two=q('#about .two'),links=qa('nav a'),secs=qa('section[id],footer[id]'),wide=['reach','services','events'].map($);
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>1-(1-x)**3;
+const split=e=>{e.innerHTML=e.textContent.trim().split(/\s+/).map(w=>`<span class="w1">${w}</span>`).join(' ');return [...e.children]};
+const words=calm?[]:split(quote);
+let y=scrollY,busy=false;
+const draw=()=>{
+ const goal=scrollY,gap=goal-y;y=calm||Math.abs(gap)<.5?goal:y+gap*.16;
+ const vh=innerHeight,off=goal-y,top=e=>e.getBoundingClientRect().top+off;
+ // read everything first, then write
+ const max=document.documentElement.scrollHeight-vh,now=secs.filter(e=>top(e)<vh*.4).pop()?.id,ch=copy.offsetHeight,hh=hero.offsetHeight,tq=top(quote),tt=top(two),tw=wide.map(top);
+ head.style.setProperty('--p',max>0?clamp(y/max):0);head.classList.toggle('up',y>60);
+ links.forEach(a=>a.hash=='#'+now?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ if(!calm){
+  const h=clamp(y/hh);
+  if(y<hh+100){
+   copy.style.transform=`translateY(${h*hh*.16}px)`;copy.style.opacity=1-clamp((y-ch*.35)/(ch*.75));
+   const mv=(i,a,b)=>$(i).style.transform=`translate(${a*h}px,${b*h}px)`;
+   mv('lsun',0,170);mv('lfar',0,64);mv('lnear',0,28);mv('lcloud',-120,70);mv('lplane',300,-70);
+  }
+  const pq=clamp((vh*.88-tq)/(vh*.5))*(words.length+2);
+  words.forEach((w,i)=>w.style.opacity=.16+.84*clamp((pq-i)/2));
+  // the two halves slide in and meet in the middle
+  const pt=ease(clamp((vh-tt)/(vh*.5))),d=(1-pt)*16;
+  [...two.children].forEach((e,i)=>e.style.transform=d?`translateX(${i?d:-d}%)`:'');
+  // dark bands widen to the full page as they arrive
+  wide.forEach((e,i)=>{const r=1-ease(clamp((vh-tw[i])/(vh*.45)));e.style.clipPath=r?`inset(0 ${r*6}% 0 ${r*6}% round ${r*48}px ${r*48}px 0 0)`:''});
+ }
+ if(y!=goal)requestAnimationFrame(draw);else busy=false;
+};
+const kick=()=>{if(!busy){busy=true;requestAnimationFrame(draw)}};
+addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick();
+if(!calm&&'IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>{let n=0;es.forEach(x=>{
+  if(!x.isIntersecting)return;
+  const e=x.target,o={duration:800,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'};io.unobserve(e);
+  if(e.classList.contains('prew')){e.classList.remove('prew');[...e.children].forEach((w,i)=>w.animate([{opacity:.12,transform:'translateY(.45em)'},{opacity:1,transform:'none'}],{...o,delay:i*55}));return}
+  e.classList.remove('pre');
+  const tilt=e.closest('.tix')?' rotate(3deg)':'';
+  e.animate([{opacity:.12,transform:'translateY(48px)'+tilt},{opacity:1,transform:'none'}],{...o,delay:n++*80});
+ })},{rootMargin:'0px 0px -10% 0px'});
+ // only what is still below the screen waits; anything already in view is left alone
+ const below=e=>e.getBoundingClientRect().top>innerHeight;
+ qa('.band h2').filter(e=>!e.closest('#students')&&below(e)).forEach(e=>{split(e);e.classList.add('prew');io.observe(e)});
+ qa('.exp,#services details,.tix li,.vals li,#form,.off>div').filter(below).forEach(e=>{e.classList.add('pre');io.observe(e)});
+}
 }
 $('menu').addEventListener('click',()=>$('menu').setAttribute('aria-expanded',$('nav').classList.toggle('on')));
 $('nav').addEventListener('click',()=>{$('nav').classList.remove('on');$('menu').setAttribute('aria-expanded','false')});
